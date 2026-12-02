@@ -57,7 +57,7 @@ Zsh with the Zinit plugin manager and an Oh My Posh prompt (config from `chrysak
 
 ## Versioning
 
-Automated via GitHub Actions. Scheme: `YY.Major.Minor.Patch[Suffix]`. Version bumps trigger on PR merge: `epic/*` → +Major, `feature/*` → +Minor, `task/*`/`bug/*` → +Patch, `hotfix/*` → +Suffix (a,b,c...).
+Git tags hold the version. There is no `VERSION` file. Scheme: `YY.Major.Minor.Patch[Suffix]` (kTemplate calver). No merge changes the version. The owner pushes a tag on `main`. The type of each squash commit since the last tag sets the next tag: `epic`, `saga` or a breaking change +Major, `feat` +Minor, `hotfix` +Suffix (a,b,c...), other types +Patch. Run `npx --yes github:Kiriketsuki/kTemplate#v0.1.1 release --dry-run` to see the next tag. The `ktemplate.json` file and `.github/workflows/` come from kTemplate: change them with `ktemplate sync`.
 
 ## Theme Regeneration
 

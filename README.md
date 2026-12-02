@@ -128,21 +128,22 @@ Configures dual GitHub identities with separate SSH keys:
 
 ## Versioning
 
-`YY.Major.Minor.Patch[Suffix]` (e.g. `26.3.2.1`, `26.3.2.1a`).
+`YY.Major.Minor.Patch[Suffix]` (e.g. `26.3.2.1`, `26.3.2.1a`). Git tags hold the version. There is no `VERSION` file.
 
-| Digit | Meaning | Bumped by |
-|-------|---------|-----------|
-| **YY** | Calendar year | Year rollover (resets all) |
-| **Major** | Epic count | `epic/*` merge to `main` |
-| **Minor** | Feature count | `feature/*` merge |
-| **Patch** | Task/Bug count | `task/*` or `bug/*` merge |
-| **Suffix** | Hotfix letter | `hotfix/*` merge (a, b, c...) |
+No merge changes the version. The owner pushes a version tag on `main`. The `release --dry-run` command of kTemplate picks the next tag from the Conventional Commit type of each squash commit since the last tag. The highest bump wins.
 
-Automated via GitHub Actions on PR merge.
+| Commit type | Bump |
+|-------------|------|
+| `epic`, `saga` or a breaking change | Major |
+| `feat` | Minor |
+| `hotfix` | Suffix (a, b, c...) |
+| Any other type | Patch |
+
+To see the next tag, run `npx --yes github:Kiriketsuki/kTemplate#v0.1.1 release --dry-run`.
 
 ## Issue & PR Workflow
 
-Issues use structured templates: **Epic**, **Feature**, **Task**, **Bug**, and **Hotfix**. When an issue is labeled, a branch and draft PR are created automatically.
+Issues use structured templates: **Epic**, **Feature**, **Task**, **Bug**, and **Hotfix**. When an issue gets the `start` label as well as its type label, the branch handler creates the branch and a draft PR.
 
 | Label | Branch prefix | PR title prefix | Version bump | Targets |
 |-------|---------------|-----------------|--------------|---------|

@@ -7,3 +7,9 @@
 --ignore=^bootstrap\.sh$
 --ignore=^tools\.sh$
 --ignore=^nvim$
+--ignore=^AGENTS\.md$
+--ignore=^ktemplate\.json$
+--ignore=^hierarchy\.json$
+--ignore=^cliff\.toml$
+--ignore=^\.ktemplate$
+--ignore=^\.githooks$
