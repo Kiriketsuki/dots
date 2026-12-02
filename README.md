@@ -21,7 +21,7 @@ To see what the bootstrap would do, run `bash bootstrap.sh --dry-run`. The scrip
 |---------|---------|
 | `backgrounds/` | Wallpapers and current wallpaper pointers |
 | `bash/` | Bash shell configuration |
-| `chrysaki/` | [Chrysaki](https://github.com/Kiriketsuki/chrysaki) design system (git submodule) — tmux, VSCode, Ghostty, lazygit, etc. |
+| `chrysaki/` | [Chrysaki](https://github.com/Kiriketsuki/chrysaki) design system (git submodule). Provides tmux, VSCode, Ghostty, lazygit, etc. |
 | `btop/` | btop++ system monitor (Chrysaki theme) |
 | `Code/` | VS Code settings |
 | `fontconfig/` | Font configuration |
@@ -64,7 +64,7 @@ To see what the bootstrap would do, run `bash bootstrap.sh --dry-run`. The scrip
 
 ## Chrysaki Single-Source Theme Pipeline
 
-The entire desktop theme is derived from the Chrysaki canonical palette. Wallpaper rotation is cosmetic and does not affect theming.
+The entire desktop theme comes from the Chrysaki canonical palette. Wallpaper rotation is cosmetic and does not affect theming.
 
 ```
 chrysaki/core/chrysaki.json                    (pinned chrysaki-core artifact)
@@ -109,7 +109,7 @@ For rollback, restore the previous dots commit so the Chrysaki submodule pin and
 
 ## Chrysaki Theme
 
-The [Chrysaki](https://github.com/Kiriketsuki/chrysaki) design system is included as a git submodule. It provides themed configs for tmux, VSCode, Ghostty, lazygit, and more.
+The [Chrysaki](https://github.com/Kiriketsuki/chrysaki) design system is a git submodule. It provides themed configs for tmux, VSCode, Ghostty, lazygit, and more.
 
 The tmux config is symlinked from `chrysaki/tmux/` into `~/.config/tmux/`. It requires **IosevkaTermSlab Nerd Font** for powerline glyphs.
 

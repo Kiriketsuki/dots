@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-Personal dotfiles repository for a Wayland-based Linux desktop (Arch Linux) centered on the Hyprland compositor. Configurations are managed with **GNU Stow** — each top-level directory is a stow package that symlinks into `~/.config/`, `~/.local/`, etc.
+Personal dotfiles repository for a Wayland-based Linux desktop (Arch Linux) centered on the Hyprland compositor. **GNU Stow** manages the configurations. Each top-level directory is a stow package that symlinks into `~/.config/`, `~/.local/`, etc.
 
 ## Stow Commands
 
@@ -24,7 +24,7 @@ stow -D <package>
 
 ### Chrysaki Single-Source Theme Pipeline
 
-The desktop theme is derived from Chrysaki's canonical palette. Wallpaper rotation is purely cosmetic and does not affect theming. All theme outputs are committed — no runtime generation needed.
+The desktop theme comes from the canonical palette of Chrysaki. Wallpaper rotation is purely cosmetic and does not affect theming. The repo commits all theme outputs. No runtime generation is needed.
 
 ```
 chrysaki/ags/.config/ags/styles/_palette.scss  (single source of truth)
@@ -38,10 +38,10 @@ chrysaki/ags/.config/ags/styles/_palette.scss  (single source of truth)
       → firefox/scripts/update_colors.py → firefox/chrome/userChrome.css
 ```
 
-- `_palette.scss` — Chrysaki canonical tokens as SCSS variables (`$name: #HEX;`)
-- `theme/theme.css` — central color definitions with WCAG AA contrast-safe text colors (`@define-color chrysaki-<name>` / `@define-color text-chrysaki-<name>`)
+- `_palette.scss`: Chrysaki canonical tokens as SCSS variables (`$name: #HEX;`)
+- `theme/theme.css`: central color definitions with WCAG AA contrast-safe text colors (`@define-color chrysaki-<name>` / `@define-color text-chrysaki-<name>`)
 - Per-app `update_colors.py` scripts read theme.css named tokens and emit app-specific formats
-- All outputs are committed; run the bridge + individual scripts only after bumping the Chrysaki submodule
+- The repo commits all outputs. Run the bridge and the individual scripts only after you bump the Chrysaki submodule
 
 ### Color Variable Convention
 
@@ -57,7 +57,7 @@ Zsh with the Zinit plugin manager and an Oh My Posh prompt (config from `chrysak
 
 ## Versioning
 
-Git tags hold the version. There is no `VERSION` file. Scheme: `YY.Major.Minor.Patch[Suffix]` (kTemplate calver). No merge changes the version. The owner pushes a tag on `main`. The type of each squash commit since the last tag sets the next tag: `epic`, `saga` or a breaking change +Major, `feat` +Minor, `hotfix` +Suffix (a,b,c...), other types +Patch. Run `npx --yes github:Kiriketsuki/kTemplate#v0.1.1 release --dry-run` to see the next tag. The `ktemplate.json` file and `.github/workflows/` come from kTemplate: change them with `ktemplate sync`.
+Git tags hold the version. There is no `VERSION` file. Scheme: `YY.Major.Minor.Patch[Suffix]` (kTemplate calver). No merge changes the version. The owner pushes a tag on `main`. The type of each squash commit since the last tag sets the next tag. `epic`, `saga` or a breaking change gives +Major. `feat` gives +Minor. `hotfix` gives +Suffix (a,b,c...). Other types give +Patch. Run `npx --yes github:Kiriketsuki/kTemplate#v0.1.1 release --dry-run` to see the next tag. The `ktemplate.json` file and `.github/workflows/` come from kTemplate: change them with `ktemplate sync`.
 
 ## Theme Regeneration
 
@@ -72,7 +72,7 @@ python3 theme/scripts/regen_all.py --stow            # also run stow --restow fo
 
 The script runs the steps in the order below and stops at the first failure.
 Without `--stow` it prints the stow commands it would run.
-The per-app scripts still read and write under `~/.config`, so run it from the checkout that is stowed.
+The per-app scripts still read and write under `~/.config`, so run it from the stowed checkout.
 
 Manual fallback, the same steps one by one:
 
