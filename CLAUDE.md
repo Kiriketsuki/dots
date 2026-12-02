@@ -57,7 +57,7 @@ Zsh with the Zinit plugin manager and an Oh My Posh prompt (config from `chrysak
 
 ## Versioning
 
-Git tags hold the version. There is no `VERSION` file. Scheme: `YY.Major.Minor.Patch[Suffix]` (kTemplate calver). No merge changes the version. The owner pushes a tag on `main`. Each squash commit since the last tag sets the next tag by its type. `epic`, `saga` or a breaking change gives +Major. `feat` gives +Minor. `hotfix` gives +Suffix (a,b,c...). Other types give +Patch. To see the next tag, run `npx --yes github:Kiriketsuki/kTemplate#v0.1.1 release --dry-run`. The `ktemplate.json` file and `.github/workflows/` come from kTemplate. Change them with `ktemplate sync`.
+Git tags hold the version. There is no `VERSION` file. Scheme: `YY.Major.Minor.Patch[Suffix]` (kTemplate calver). No merge changes the version. The owner pushes a tag on `main`. Each squash commit since the last tag sets the next tag by its type. An `epic`, a `saga` or a breaking change gives +Major. `feat` gives +Minor. `hotfix` gives +Suffix (a,b,c...). Other types give +Patch. The `release --dry-run` command of kTemplate shows the next tag. The `ktemplate.json` file and `.github/workflows/` come from kTemplate. Change them with `ktemplate sync`.
 
 ## Theme Regeneration
 
