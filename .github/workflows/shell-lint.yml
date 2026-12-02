@@ -27,12 +27,14 @@ jobs:
 
             - name: Check syntax with bash -n
               run: |
-                  for script in $SCRIPTS; do
+                  read -ra scripts <<< "$SCRIPTS"
+                  for script in "${scripts[@]}"; do
                       echo "bash -n $script"
                       bash -n "$script"
                   done
 
             - name: Lint with shellcheck
               run: |
-                  # The list stays unquoted so that the shell splits it.
-                  shellcheck --severity=warning $SCRIPTS
+                  # read splits the list into an array. The expansion stays quoted.
+                  read -ra scripts <<< "$SCRIPTS"
+                  shellcheck --severity=warning "${scripts[@]}"
