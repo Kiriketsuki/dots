@@ -32,6 +32,8 @@ end
 
 hl.on("hyprland.start", function()
     hl.exec_cmd("uwsm finalize")
+    -- Point gpg-agent at the desktop. The agent starts before the display exists, so its pinentry has no screen.
+    hl.exec_cmd("gpg-connect-agent updatestartuptty /bye")
     -- Dark scheme for GTK, libadwaita, Firefox and Electron popups.
     hl.exec_cmd(scripts .. "/apply_dark_theme.sh")
     hl.exec_cmd("nm-applet")
